@@ -2,28 +2,36 @@
 
 ## 参与者
 
-这个站的读者还没定下来。三种人都在读：想用 qtadmin 的人（要知道这是什么、能干什么）、造命令行的人（要知道命令面）、维护 provider 的人（要知道为什么这么写）。
+首页（用户指南）写：「本仓用户指南已随领域迁移：asset、business、finance、human、qtrecruit 各域的使用说明归对应产品线仓库（见仓库根 README 的领域去向表）。qtadmin 自身的说明见仓库根 README 与 `AGENTS.md`。」
 
-当前只有维护者读得到东西：站上有内容的是一页命令行设计与一页 Go 服务端设计取舍，首页对使用者没有内容——它先说了用户指南已迁走。
+站上公开的下载区带仓库原文 `AGENTS.md` 与 `README.md`。`AGENTS.md` 写：「qtadmin 是量潮体系的对内监控面板——以各种数据指标和验收方式为准，回答『我们跑得怎么样』」，并列出四分边界与一条历史教训：仪表盘曾因「无数据活水源」被整体移除。
 
 ## 行为
 
-站上现在做的是三件事：通报搬迁、记命令行设计、记服务端取舍。后两件是维护笔记，第一件是仓储动作，不是文档行为。
+首页做的是通报用户指南已迁走，并指向仓库根 `README`、`AGENTS.md` 与 `src/cli/docs/api-references/`。
 
-产品文档站要做的第一件事是回答「这是什么、给谁用」。这一句现在没有，读者要翻到站上公开的工作指南才知道 qtadmin 是对内监控面板。
+命令行 API 设计页列 `entity`、`domain`、`adapter`、`category`、`activity` 五个命令与各自的取值示例，写明「以社区第二大脑的结构为基准做 API，以它为数据源。以名词为主」。
 
-## 预设边界
+Go 服务端关键设计决策页记 provider 的取舍与踩坑，按 0.1.2（2026-12-12）写。
 
-不能假设公开读者知道：`entity` / `domain` / `adapter` / `category` / `activity` 这套命令结构、`src/provider/` 这类仓内路径、`qtfounder asset maintain` 的泛化来历。
+## 页面已交代的
 
-可以假设维护者知道：仓的目录结构、服务怎么装配、`buildRouter` 在哪。这两组假设不能放在同一页里，也不能放在同一站而不标读者。
+命令面：五类命令与取值，`domain asset maintain` 从 `qtfounder asset maintain` 泛化，资产名、路径、布局与迁移边界读契约，各仓可写 `.quanttide/asset/contract.toml` 覆盖。
 
-## 体裁义务
+服务端：服务只有 `GET /healthz` 与 `GET /me` 两个端点；领域 handler 已迁出到各产品线仓的 `examples/`；目录与依赖方向；路由抽成 `buildRouter`；`/health` 于 2026-12-12 改为 `/healthz`；部署须注入 `QTADMIN_ADDR=:8080`，否则探不到端口。
 
-产品文档：读者读完能说清这是什么、要不要用、从哪进去。
+## 页面未交代的
 
-命令面参考：每条命令读者能照着敲，路径与参数可查。
+站上没有任何一页说明 qtadmin 是什么、给谁用。首句是用户指南已迁走。
 
-维护笔记：写清取舍与踩坑，能被人接手；仓内路径是坐标，不是给外部读者的指路。
+`entity`、`domain`、`adapter`、`category`、`activity` 五个词只在页面列出与举例，没有一句解释各指什么。
 
-搬迁通报不属于上述任何一种，落在仓的 CHANGELOG 或 README 即可，不占站点首页。
+页面出现的仓内位置：`src/cli/docs/api-references/`、`src/provider/`、`examples/`、仓库根 `README` 与 `AGENTS.md`。
+
+## 各页写法
+
+首页是搬迁说明加三处指路，没有产品介绍。
+
+命令行页是提纲：一行一个命令，加一组取值示例，末尾给仓内路径。
+
+Go 页按编号小节写取舍，每节先给结论再给理由，附目录表与代码片段。
