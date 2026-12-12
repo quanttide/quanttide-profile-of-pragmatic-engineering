@@ -8,12 +8,15 @@ project:
   license: CC-BY-4.0
   toc:
     - file: README.md
-    - title: qtclass-lite
+    - title: qtadmin
       children:
-        - file: qtclass-lite/index.md
-    - title: qtconsult-lite
+        - file: qtadmin/index.md
+    - title: qtconsult
       children:
-        - file: qtconsult-lite/index.md
+        - file: qtconsult/index.md
+    - title: quanttide-auth
+      children:
+        - file: quanttide-auth/user-guide.md
 site:
   template: book-theme
   options:
