@@ -1,0 +1,20 @@
+version: 1
+project:
+  title: 量潮语用工程档案
+  description: 语用工程领域的档案、项目文档与资料归档
+  keywords: [量潮, 语用工程, 档案]
+  authors:
+    - name: 量潮科技
+  license: CC-BY-4.0
+  toc:
+    - file: README.md
+    - title: qtclass-lite
+      children:
+        - file: qtclass-lite/index.md
+    - title: qtconsult-lite
+      children:
+        - file: qtconsult-lite/index.md
+site:
+  template: book-theme
+  options:
+    folders: true
